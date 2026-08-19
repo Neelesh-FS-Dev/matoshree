@@ -1,0 +1,31 @@
+.simg {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background-color: var(--sand);
+  background-image: linear-gradient(
+    130deg,
+    var(--sand) 0%,
+    #f2ebe0 50%,
+    var(--sand) 100%
+  );
+}
+
+/* The <picture> wrapper must not become a layout box of its own. */
+.simg picture {
+  display: contents;
+}
+
+.simg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+}
+
+.simg.is-loaded img {
+  opacity: 1;
+}

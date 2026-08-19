@@ -1,0 +1,119 @@
+.amenities__head {
+  max-width: 34ch;
+  margin-bottom: 3rem;
+}
+
+/* A single ruled table rather than six floating cards — two up on mobile. */
+.amenities__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.25rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.amenity {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.amenity__icon {
+  color: var(--forest);
+  margin-bottom: 0.875rem;
+}
+
+.amenity__label {
+  font-size: 1.0625rem;
+  margin-bottom: 0.375rem;
+}
+
+.amenity__detail {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  max-width: 34ch;
+}
+
+/* ----------------------------------------------------------------- ask --- */
+
+.amenities__ask {
+  margin-top: 3rem;
+  display: grid;
+  gap: 1.75rem;
+}
+
+.amenities__ask-title {
+  font-size: 1.125rem;
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: 0;
+  margin-bottom: 0.375rem;
+}
+
+.amenities__ask-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.amenities__ask-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.125rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.amenities__ask-list svg {
+  color: var(--ink-faint);
+  flex: none;
+}
+
+.amenities__ask-tag {
+  margin-left: auto;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass);
+  white-space: nowrap;
+}
+
+@media (min-width: 600px) {
+  .amenities__grid {
+    column-gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .amenity {
+    padding: 2rem 0;
+  }
+
+  .amenity__icon {
+    margin-bottom: 1.125rem;
+  }
+
+  .amenity__label {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .amenity__detail {
+    font-size: 0.9375rem;
+  }
+
+  .amenities__ask-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .amenities__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .amenities__ask {
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+}

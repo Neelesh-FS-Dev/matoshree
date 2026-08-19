@@ -1,0 +1,28 @@
+.stars {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  flex: none;
+}
+
+.stars__row {
+  display: flex;
+  gap: 2px;
+  color: var(--line-strong);
+}
+
+/* Must not shrink: the clipped overlay row would otherwise squeeze its stars
+   narrower than the base row and the two would drift out of alignment. */
+.stars__row > svg {
+  flex: none;
+}
+
+.stars__row--fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: var(--fill);
+  overflow: hidden;
+  color: var(--brass-soft);
+}

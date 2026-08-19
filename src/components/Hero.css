@@ -1,0 +1,134 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding-block: calc(var(--header-h) + 3rem) clamp(3rem, 8vh, 5.5rem);
+  overflow: hidden;
+  background: var(--forest-deep);
+  isolation: isolate;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero__img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  background: none;
+}
+
+/*
+ * Two layers: a side wash that keeps the text column legible over a bright
+ * daylight photograph, and a vertical one that anchors the copy and holds the
+ * header against the sky. The right of the frame stays open so the villa reads.
+ */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to right,
+      rgba(17, 22, 18, 0.66) 0%,
+      rgba(17, 22, 18, 0.34) 38%,
+      rgba(17, 22, 18, 0) 72%
+    ),
+    linear-gradient(
+      to top,
+      rgba(17, 22, 18, 0.72) 0%,
+      rgba(17, 22, 18, 0.34) 34%,
+      rgba(17, 22, 18, 0.06) 58%,
+      rgba(17, 22, 18, 0.46) 100%
+    );
+}
+
+.hero__content {
+  position: relative;
+  color: #f6f2eb;
+  display: grid;
+  justify-items: start;
+}
+
+.hero__place {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 235, 0.82);
+  margin-bottom: 1.5rem;
+}
+
+.hero__title {
+  display: grid;
+  color: inherit;
+  margin-bottom: 1.25rem;
+}
+
+.hero__script {
+  font-family: var(--sans);
+  font-size: clamp(0.9375rem, 1.6vw, 1.125rem);
+  letter-spacing: 0.02em;
+  color: rgba(246, 242, 235, 0.78);
+  margin-bottom: 0.625rem;
+}
+
+.hero__title .display {
+  color: #fdfbf7;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+
+.hero__tagline {
+  font-size: clamp(1.0625rem, 2vw, 1.375rem);
+  font-weight: 300;
+  line-height: 1.5;
+  color: rgba(246, 242, 235, 0.9);
+  max-width: 30ch;
+  margin-bottom: 2.5rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.hero__rating {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.6875rem 1.125rem;
+  border: 1px solid rgba(246, 242, 235, 0.28);
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  color: rgba(246, 242, 235, 0.92);
+  background: rgba(19, 24, 20, 0.28);
+}
+
+.hero__score {
+  font-weight: 600;
+  color: #fdfbf7;
+}
+
+.hero__sep {
+  color: rgba(246, 242, 235, 0.45);
+}
+
+@media (min-width: 900px) {
+  .hero__tagline {
+    max-width: 34ch;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__actions .btn {
+    flex: 1 1 auto;
+  }
+}
